@@ -31,7 +31,7 @@ document.body.innerHTML=`<header class="bar">
   <label for="selT">Transição<select id="selT">${Object.entries(T).map(([k,v])=>`<option value="${k}"${k===tr?' selected':''}>${v}</option>`).join('')}</select></label>
   <div class="seg" role="group" aria-label="Dispositivo"><a class="sb" id="dD" aria-pressed="${!mob}" href="${qs('desk')}">Desktop</a><a class="sb" id="dM" aria-pressed="${mob}" href="${qs('mob')}">Mobile</a></div>
  </header>
- <div class="info"><b>Seamless Switching Skin</b> · Skin com 3 produtos: passe o rato pelos botões do lado direito para trocar entre Roleta, Slots (casino) e Forex. Cada skin tem o seu link de registo, tal como o top banner 970×250. Specs: fundo 2560×1440, overlay até 800×1440, botões 350×350, máx. 3,5 MB.</div>
+ <div class="info"><b>Seamless Switching Skin</b> · Skin com 3 produtos: passe o rato pelos botões do lado direito para trocar entre Roleta, Slots (casino) e Forex. Cada skin tem o seu link de registo, tal como o top banner 970×250. Em mobile, as 3 skins aparecem numa unidade de topo com os botões em baixo, para tocar. Specs: fundo 2560×1440, overlay até 800×1440, botões 350×350, máx. 3,5 MB.</div>
  <main class="stage${mob?' mob':''}"><div class="phone"><div class="vp${mob?'':' sss'}" id="vp"></div></div></main>`;
 
 const vp=$('vp');
@@ -39,7 +39,15 @@ const setVh=()=>vp.style.setProperty('--vh',vp.clientHeight+'px');
 const tb=`<div class="tbw"><div class="tbl">Publicidade</div><div class="tb">${SK.map((s,i)=>`<a class="k${i} sk${i===0?' on':''}" data-i="${i}" href="${link(s.k,s.p)}"><span class="art"></span><span style="position:relative">${P.bLogo(P.BR[s.k])}</span><span style="position:relative"><h3 class="hd">${s.head}</h3><span class="lg">${P.BR[s.k].legal}</span></span><span style="position:relative;display:flex;align-items:center;gap:16px"><span class="pic">${BTN[i]()}</span><span class="btn">${s.cta}</span></span></a>`).join('')}</div></div>`;
 
 if(mob){
-  vp.innerHTML=`<div class="mnote">Este formato é de desktop. Em mobile é servido só o top banner (aqui à largura do ecrã).</div>`+tb+P.siteHTML('',null);
+  vp.innerHTML=`<div class="lab" style="padding:4px">Publicidade</div><div class="mtop" id="bgw">
+    ${SK.map((s,i)=>`<a class="sk k${i}" data-i="${i}" href="${link(s.k,s.p)}" style="z-index:${i===0?3:1};${i===0?'':'clip-path:inset(0 0 0 100%)'}" aria-label="${s.cta}">
+      <span class="art">${i===1?coins:''}</span>
+      <span class="mov">${P.bLogo(P.BR[s.k])}${s.pic()}<h3 class="hd">${s.head}</h3><span style="font-size:14px">${s.sub}</span><span class="btn">${s.cta}</span><span class="lg">${P.BR[s.k].legal}</span></span>
+    </a>`).join('')}
+    <div class="btns glow m"><div class="hov">Toque para explorar <svg width="10" height="14" viewBox="0 0 10 14"><path d="M2 2l5 5-5 5" stroke="currentColor" stroke-width="2.4" fill="none"/></svg></div>
+      ${SK.map((s,i)=>`<button class="sb3${i===0?' on':''}" data-i="${i}" style="--gl:${s.gl}" aria-label="Mostrar ${s.lab}">${BTN[i]()}<span>${s.lab}</span></button>`).join('')}
+    </div>
+  </div>`+P.siteHTML('',null);
 }else{
   vp.innerHTML=`<div class="bgw" id="bgw">
     ${SK.map((s,i)=>`<a class="sk k${i}" data-i="${i}" href="${link(s.k,s.p)}" style="z-index:${i===0?3:1};${i===0?'':'clip-path:inset(0 0 0 100%)'}" aria-label="${s.cta}">

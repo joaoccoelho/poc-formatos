@@ -51,6 +51,17 @@
 .tb .hd{font-size:clamp(22px,2.6vw,36px);line-height:1.1;margin:0}
 .tb .pic{width:190px;height:190px}
 .tbl{font:12px Inter,sans-serif;color:#ffffffb0;text-align:right;padding:2px 0}
+.mtop{position:relative;height:calc(var(--vh)*.84);overflow:hidden;background:#000}
+.mov{position:absolute;left:0;right:0;top:0;bottom:118px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px 18px;text-align:center}
+.mov .hd{font-size:24px;line-height:1.1;margin:0}
+.mov .pic,.mov .reels3,.mov .fxmini{width:min(48%,190px)}
+.mov .pic{aspect-ratio:1}
+.mov .lg{font-size:12px;opacity:.85;line-height:1.3}
+.mov .btn{font-size:15px;padding:11px 18px}
+.btns.m{top:auto;bottom:0;left:0;right:0;width:auto;height:118px;flex-direction:row;flex-wrap:wrap;align-content:flex-start;gap:6px 26px;padding-top:6px;background:linear-gradient(transparent,#0009 40%)}
+.btns.m .hov{flex-basis:100%;justify-content:center;font-size:13px}
+.btns.m .sb3{width:62px}
+.mtop .coin{opacity:.5}
 .mnote{font:14px Inter,sans-serif;background:#fff3cd;color:#5c4400;padding:10px 16px}
 @container (max-width:760px){
  .tb{height:auto;aspect-ratio:970/250}
