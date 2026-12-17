@@ -72,7 +72,7 @@ function go(i,btn){
     const L=bg.querySelectorAll('.sk')[i],br=bg.getBoundingClientRect(),b=btn.getBoundingClientRect();
     const x=b.left+b.width/2-br.left,y=b.top+b.height/2-br.top,R=Math.hypot(br.width,br.height);
     const S={circle:[`circle(0px at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`],star:[star(0,x,y),star(R/.45*1.05,x,y)],h:['inset(0 0 0 100%)','inset(0 0 0 0%)'],v:['inset(100% 0 0 0)','inset(0% 0 0 0)']}[tr];
-    L.style.transition='none';L.style.zIndex=++z;
+    L.style.transition='none';if(z>9000){z=3;bg.querySelectorAll('.sk').forEach(e=>{if(e!==L)e.style.zIndex=(+(e===bg.querySelectorAll('.sk')[act]))*2+1})}L.style.zIndex=++z;
     if(tr==='fade'){L.style.clipPath='none';L.style.opacity=0}else{L.style.opacity=1;L.style.clipPath=S[0]}
     L.offsetWidth;
     L.style.transition='clip-path .8s cubic-bezier(.6,0,.3,1),opacity .8s ease';
