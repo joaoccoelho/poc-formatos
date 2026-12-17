@@ -31,7 +31,7 @@ document.body.innerHTML=`<header class="bar">
   <label for="selT">Transição<select id="selT">${Object.entries(T).map(([k,v])=>`<option value="${k}"${k===tr?' selected':''}>${v}</option>`).join('')}</select></label>
   <div class="seg" role="group" aria-label="Dispositivo"><a class="sb" id="dD" aria-pressed="${!mob}" href="${qs('desk')}">Desktop</a><a class="sb" id="dM" aria-pressed="${mob}" href="${qs('mob')}">Mobile</a></div>
  </header>
- <div class="info"><b>Seamless Switching Skin</b> · Skin com 3 produtos: passe o rato pelos botões do lado direito para trocar entre Roleta, Slots (casino) e Forex. Cada skin tem o seu link de registo, tal como o top banner 970×250. Em mobile, as 3 skins aparecem numa unidade de topo com os botões em baixo, para tocar. Specs: fundo 2560×1440, overlay até 800×1440, botões 350×350, máx. 3,5 MB.</div>
+ <div class="info"><b>Seamless Switching Skin</b> · Skin com 3 produtos: passe o rato pelos botões do lado direito para trocar entre Roleta, Slots (casino) e Forex. Cada skin tem o seu link de registo, tal como o top banner 970×250. Em mobile, as 3 skins aparecem numa unidade de topo com os botões em baixo, para tocar; depois do scroll, passa a um sticky 320×50 com as 3 marcas e o mesmo efeito de troca. Specs: fundo 2560×1440, overlay até 800×1440, botões 350×350, máx. 3,5 MB.</div>
  <main class="stage${mob?' mob':''}"><div class="phone"><div class="vp${mob?'':' sss'}" id="vp"></div></div></main>`;
 
 const vp=$('vp');
@@ -39,7 +39,7 @@ const setVh=()=>vp.style.setProperty('--vh',vp.clientHeight+'px');
 const tb=`<div class="tbw"><div class="tbl">Publicidade</div><div class="tb">${SK.map((s,i)=>`<a class="k${i} sk${i===0?' on':''}" data-i="${i}" href="${link(s.k,s.p)}"><span class="art"></span><span style="position:relative">${P.bLogo(P.BR[s.k])}</span><span style="position:relative"><h3 class="hd">${s.head}</h3><span class="lg">${P.BR[s.k].legal}</span></span><span style="position:relative;display:flex;align-items:center;gap:16px"><span class="pic">${BTN[i]()}</span><span class="btn">${s.cta}</span></span></a>`).join('')}</div></div>`;
 
 if(mob){
-  vp.innerHTML=`<div class="lab" style="padding:4px">Publicidade</div><div class="mtop" id="bgw">
+  vp.innerHTML=`<div class="lab" style="padding:4px">Publicidade</div><div class="mtop swc" id="bgw">
     ${SK.map((s,i)=>`<a class="sk k${i}" data-i="${i}" href="${link(s.k,s.p)}" style="z-index:${i===0?3:1};${i===0?'':'clip-path:inset(0 0 0 100%)'}" aria-label="${s.cta}">
       <span class="art">${i===1?coins:''}</span>
       <span class="mov">${P.bLogo(P.BR[s.k])}${s.pic()}<h3 class="hd">${s.head}</h3><span style="font-size:14px">${s.sub}</span><span class="btn">${s.cta}</span><span class="lg">${P.BR[s.k].legal}</span></span>
@@ -49,7 +49,7 @@ if(mob){
     </div>
   </div>`+P.siteHTML('',null);
 }else{
-  vp.innerHTML=`<div class="bgw" id="bgw">
+  vp.innerHTML=`<div class="bgw swc" id="bgw">
     ${SK.map((s,i)=>`<a class="sk k${i}" data-i="${i}" href="${link(s.k,s.p)}" style="z-index:${i===0?3:1};${i===0?'':'clip-path:inset(0 0 0 100%)'}" aria-label="${s.cta}">
       <span class="art">${i===1?coins:''}</span>
       <span class="ov">${P.bLogo(P.BR[s.k])}${s.pic()}<h3 class="hd">${s.head}</h3><span style="font-size:14px">${s.sub}</span><span class="btn">${s.cta}</span><span class="lg">${P.BR[s.k].legal}</span></span>
@@ -63,27 +63,41 @@ setVh();new ResizeObserver(setVh).observe(vp);
 P.drawFx();setInterval(P.tickFx,900);
 
 /* switching */
-let act=0,z=3;
+let act=0;
 function star(r,x,y){let p=[];for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,rr=k%2?r*.45:r;p.push(`${(x+rr*Math.cos(a)).toFixed(1)}px ${(y+rr*Math.sin(a)).toFixed(1)}px`)}return `polygon(${p.join(',')})`}
-function go(i,btn){
+function go(i){
   if(i===act)return;
-  const bg=$('bgw');
-  if(bg){
-    const L=bg.querySelectorAll('.sk')[i],br=bg.getBoundingClientRect(),b=btn.getBoundingClientRect();
+  document.querySelectorAll('.swc').forEach(C=>{
+    const Ls=C.querySelectorAll('.sk'),L=Ls[i],btn=C.querySelector(`.sb3[data-i="${i}"]`);if(!L||!btn)return;
+    const br=C.getBoundingClientRect(),b=btn.getBoundingClientRect();
     const x=b.left+b.width/2-br.left,y=b.top+b.height/2-br.top,R=Math.hypot(br.width,br.height);
     const S={circle:[`circle(0px at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`],star:[star(0,x,y),star(R/.45*1.05,x,y)],h:['inset(0 0 0 100%)','inset(0 0 0 0%)'],v:['inset(100% 0 0 0)','inset(0% 0 0 0)']}[tr];
-    L.style.transition='none';if(z>9000){z=3;bg.querySelectorAll('.sk').forEach(e=>{if(e!==L)e.style.zIndex=(+(e===bg.querySelectorAll('.sk')[act]))*2+1})}L.style.zIndex=++z;
+    C._z=C._z||3;
+    L.style.transition='none';
+    if(C._z>9000){C._z=3;Ls.forEach((e,k)=>{if(e!==L)e.style.zIndex=k===act?3:1})}
+    L.style.zIndex=++C._z;
     if(tr==='fade'){L.style.clipPath='none';L.style.opacity=0}else{L.style.opacity=1;L.style.clipPath=S[0]}
     L.offsetWidth;
     L.style.transition='clip-path .8s cubic-bezier(.6,0,.3,1),opacity .8s ease';
     if(tr==='fade')L.style.opacity=1;else L.style.clipPath=S[1];
-    bg.querySelectorAll('.sb3').forEach(e=>e.classList.toggle('on',+e.dataset.i===i));
-  }
+  });
+  document.querySelectorAll('.sb3').forEach(e=>e.classList.toggle('on',+e.dataset.i===i));
   vp.querySelectorAll('.tb a').forEach(e=>e.classList.toggle('on',+e.dataset.i===i));
   act=i;
 }
-vp.addEventListener('pointerover',e=>{const b=e.target.closest('.sb3');if(b)go(+b.dataset.i,b)});
-vp.addEventListener('click',e=>{const b=e.target.closest('.sb3');if(b)go(+b.dataset.i,b)});
-vp.addEventListener('focusin',e=>{const b=e.target.closest('.sb3');if(b)go(+b.dataset.i,b)});
+const ph=document.querySelector('.phone');
+if(mob){
+  const SH=['Roleta <em>100% até 200€</em>','<em>50 rodadas</em> grátis','EUR/USD <em>0,6 pips</em>'],CT=['Jogar','Rodar','Abrir conta'];
+  ph.insertAdjacentHTML('beforeend',`<div class="m320 swc" id="m320" aria-label="Publicidade 320x50">
+    ${SK.map((s,i)=>`<a class="sk k${i}" data-i="${i}" href="${link(s.k,s.p)}" style="z-index:${i===0?3:1};${i===0?'':'clip-path:inset(0 0 0 100%)'}"><span class="art"></span><span class="mc"><span class="mt"><small>${P.BR[s.k].full}</small><b>${SH[i]}</b></span><span class="btn">${CT[i]}</span></span></a>`).join('')}
+    <div class="mb">${SK.map((s,i)=>`<button class="sb3${i===0?' on':''}" data-i="${i}" style="--gl:${s.gl}" aria-label="Mostrar ${s.lab}">${BTN[i]()}</button>`).join('')}</div>
+  </div>`);
+  const m=$('m320'),top=$('bgw');
+  const chk=()=>m.classList.toggle('show',top.getBoundingClientRect().bottom<vp.getBoundingClientRect().top+4);
+  vp.addEventListener('scroll',chk,{passive:true});chk();
+}
+ph.addEventListener('pointerover',e=>{const b=e.target.closest('.sb3');if(b)go(+b.dataset.i)});
+ph.addEventListener('click',e=>{const b=e.target.closest('.sb3');if(b)go(+b.dataset.i)});
+ph.addEventListener('focusin',e=>{const b=e.target.closest('.sb3');if(b)go(+b.dataset.i)});
 $('selT').onchange=e=>{tr=e.target.value;$('dD').href=qs('desk');$('dM').href=qs('mob');history.replaceState(null,'',qs(mob?'mob':'desk'))};
 }
