@@ -1,7 +1,7 @@
 /* POC de formatos: código partilhado. Cada página em formatos/ define window.FORMATO. */
 {
 const $=i=>document.getElementById(i);
-const FN={topscroll:'TopScroll',skin:'Skin',midscroll:'MidScroll',interscroller:'Interscroller',sticky:'Sticky'};
+const FN={topscroll:'TopScroll',skin:'Skin',midscroll:'MidScroll',interscroller:'Interscroller',sticky:'Sticky','seamless-switching-skin':'Seamless Switching Skin'};
 const BASE=window.POC_BASE||'';
 const S={name:'Jornal <i>Meridiano</i>',c:'#0b4f8a',hf:'"Source Serif 4",Georgia,serif',lf:'"Source Serif 4",Georgia,serif',bf:'"Source Serif 4",Georgia,serif',
   nav:['Última hora','País','Mundo','Política','Economia','Cultura','Opinião','Ciência'],
@@ -213,6 +213,7 @@ function landingPage(){
   landing(k);
   if(k==='forex')setInterval(tickFx,900);
 }
+window.POC={siteHTML,wheel,bLogo,fxSvg,drawFx,tickFx,BR,st};
 if(window.FORMATO)formatPage(window.FORMATO);
 else if(window.PAGINA==='registo')landingPage();
 }
