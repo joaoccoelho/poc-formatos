@@ -17,6 +17,7 @@ const BR={
  casino:{k:'casino',name:'LUMEN',full:'Lumen Casino',hash:'registo-casino',
   head:'Bónus de boas-vindas <em>100% até 200€</em>',sub:'+ 50 rodadas grátis no primeiro depósito',short:'<em>100% até 200€</em> + 50 rodadas',cta:'Registar e reclamar bónus',
   legal:'18+ · Jogue com responsabilidade · Aplicam-se termos e condições · Marca fictícia'},
+ betting:{k:'betting',name:'ARENA',full:'Arena Bet',hash:'registo-betting',head:'Primeira aposta <em>sem risco até 10€</em>',sub:'Odds aumentadas em todos os jogos da Liga',short:'Aposta grátis <em>10€</em>',cta:'Apostar agora',legal:'18+ · Aposte com responsabilidade · Aplicam-se termos e condições · Marca fictícia'},
  forex:{k:'forex',name:'AXION',full:'Axion Markets',hash:'registo-forex',
   head:'Negoceie EUR/USD com <em>spreads desde 0,6 pips</em>',sub:'Mais de 60 pares de divisas. Conta demo grátis com 10 000€ virtuais.',short:'Spreads desde <em>0,6 pips</em>',cta:'Abrir conta demo grátis',
   legal:'Os CFD são instrumentos complexos com elevado risco de perda rápida de dinheiro devido à alavancagem. Pondere se pode correr esse risco. Marca fictícia.'}
@@ -39,6 +40,7 @@ function wheel(){
   return `<svg class="wheel" viewBox="-125 -125 250 250" role="img" aria-label="Roleta"><ellipse cx="6" cy="14" rx="118" ry="112" fill="#0005"/><circle r="120" fill="#5a3410"/><circle r="114" fill="#7a4a18"/><circle r="104" fill="#e5b53a"/><g class="spin">${s}<circle r="66" fill="#0b3d2e" stroke="#e5b53a" stroke-width="3"/><circle r="58" fill="#8a5a1c"/>${sp}<circle r="14" fill="#f4cf63"/></g><g class="ball"><circle cx="0" cy="-72" r="6" fill="#fff"/><circle cx="-2" cy="-74" r="2" fill="#fff" opacity=".9"/></g><path d="M-104 -22A106 106 0 0 1 -22 -104" stroke="#fff" stroke-opacity=".25" stroke-width="5" fill="none"/></svg>`;
 }
 function bLogo(b){
+  if(b.k==='betting')return `<div class="blogo" style="font-family:Inter;font-weight:800;letter-spacing:1px;color:#fff"><svg width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="12" fill="#ff7a00"/><path d="M7 17L13 6L19 17Z" fill="#111"/></svg>${b.name}<span style="font-weight:400;letter-spacing:0;font-size:14px;color:#ffb36b">bet</span></div>`;
   return b.k==='casino'
    ?`<div class="blogo"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M13 1L25 13L13 25L1 13Z" fill="#e5b53a"/><path d="M13 6L20 13L13 20L6 13Z" fill="#0b3d2e"/></svg>${b.name}<span style="font-family:Inter;font-weight:400;letter-spacing:0;font-size:14px;color:#fff">casino</span></div>`
    :`<div class="blogo"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M2 22L10 6L14 14L18 9L24 22" fill="none" stroke="#22d3ee" stroke-width="3" stroke-linejoin="round"/></svg>${b.name}<span style="font-weight:400;letter-spacing:0;font-size:14px;color:#9fe7f5">markets</span></div>`;
@@ -115,14 +117,14 @@ function spin(btn){
 function landing(k){
   const b=BR[k],q=new URLSearchParams(location.search),l={fmt:q.get('formato')||'direto',dev:q.get('dispositivo')==='mobile'?'mob':'desk'};
   const url=`https://registo.${b.full.toLowerCase().replace(/\s/g,'')}.example/?utm_source=jornal-meridiano&utm_medium=display&utm_campaign=alto-impacto-q1&utm_content=${l.fmt}-${l.dev==='mob'?'mobile':'desktop'}`;
-  const casino=k==='casino';
+  const casino=k!=='forex',bet=k==='betting',of=new URLSearchParams(location.search).get('oferta');
   document.getElementById('app').innerHTML=`<div class="land ${k}">
    <div class="top">${bLogo(b)}<a class="back" href="${FN[l.fmt]?'formatos/'+l.fmt+'.html'+(l.dev==='mob'?'?d=mobile':''):'index.html'}">← Voltar ao site</a></div>
    <div class="grid"><div>
-     <h1 class="hd">${casino?'Bem-vindo à mesa. <em>100% até 200€</em> no primeiro depósito':'Abra conta em 3 minutos e negoceie <em>com spreads desde 0,6 pips</em>'}</h1>
-     <p style="font-size:18px;max-width:520px">${casino?'Mais 50 rodadas grátis, levantamentos rápidos e mais de 1 500 jogos de casino ao vivo e slots.':'Conta demo grátis com 10 000€ virtuais, plataforma web e móvel e mais de 60 pares de divisas.'}</p>
+     <h1 class="hd">${bet?'Primeira aposta <em>sem risco até 10€</em>':casino?'Bem-vindo à mesa. <em>100% até 200€</em> no primeiro depósito':'Abra conta em 3 minutos e negoceie <em>com spreads desde 0,6 pips</em>'}</h1>
+     <p style="font-size:18px;max-width:520px">${of?`<b>Oferta escolhida: ${of.replace(/[<>&"']/g,'')}.</b> `:''}${bet?'Odds aumentadas na Liga, cash out e apostas ao vivo em mais de 30 modalidades.':casino?'Mais 50 rodadas grátis, levantamentos rápidos e mais de 1 500 jogos de casino ao vivo e slots.':'Conta demo grátis com 10 000€ virtuais, plataforma web e móvel e mais de 60 pares de divisas.'}</p>
      <ol class="steps">${(casino?['1 · Registe-se','2 · Faça o primeiro depósito','3 · Receba o bónus']:['1 · Dados básicos','2 · Verificação de identidade','3 · Comece em demo ou real']).map(x=>`<li>${x}</li>`).join('')}</ol>
-     ${casino?wheelSmall():`<div class="fxbox" style="max-width:480px"><div class="pr"><span>EUR/USD</span><span class="bid"></span></div><div style="height:140px">${fxSvg()}</div></div>`}
+     ${bet?'':casino?wheelSmall():`<div class="fxbox" style="max-width:480px"><div class="pr"><span>EUR/USD</span><span class="bid"></span></div><div style="height:140px">${fxSvg()}</div></div>`}
    </div>
    <form id="rf" novalidate>
      <h2>${casino?'Criar conta':'Abrir conta'}</h2>
@@ -131,7 +133,7 @@ function landing(k){
      <label for="fTel">Telemóvel<input id="fTel" type="tel" autocomplete="tel" placeholder="+351"></label>
      ${casino?'<label for="fNasc">Data de nascimento<input id="fNasc" type="date" required></label>':'<label for="fExp">Experiência a negociar<select id="fExp"><option>Nenhuma, quero começar em demo</option><option>Menos de 1 ano</option><option>1 a 3 anos</option><option>Mais de 3 anos</option></select></label>'}
      <label class="ck" for="fTer"><input id="fTer" type="checkbox" required>${casino?'Confirmo que tenho 18 anos ou mais e aceito os termos e condições.':'Li e compreendo o aviso de risco e aceito os termos e condições.'}</label>
-     <button type="submit">${casino?'Registar e reclamar bónus':'Abrir conta demo'}</button>
+     <button type="submit">${bet?'Registar e apostar':casino?'Registar e reclamar bónus':'Abrir conta demo'}</button>
      <div id="fMsg" aria-live="polite"></div>
    </form></div>
    <div class="src"><div><b>Origem do clique (atribuição)</b><br>Formato: ${FN[l.fmt]||'Acesso direto'} · Site: Jornal Meridiano · Dispositivo: ${l.dev==='mob'?'mobile':'desktop'}<br>URL de destino em produção, exemplo: <code>${url}</code></div></div>
@@ -209,7 +211,7 @@ function formatPage(f){
   onScroll();
 }
 function landingPage(){
-  const k=new URLSearchParams(location.search).get('marca')==='forex'?'forex':'casino';
+  const m=new URLSearchParams(location.search).get('marca'),k=m==='forex'||m==='betting'?m:'casino';
   landing(k);
   if(k==='forex')setInterval(tickFx,900);
 }

@@ -219,3 +219,8 @@ body.page{display:block;overflow:auto;height:auto;min-height:100%}
 .fl em{display:inline-block;margin-top:12px;font-style:normal;font-size:13px;color:#ffb4cf}
 .fl .ln{display:flex;gap:12px;margin-top:12px;font-size:14px}
 .fl .ln u{text-decoration:none;color:var(--txt)}
+
+.betting{background:radial-gradient(120% 90% at 70% 40%,#3a1d06,#151515 60%,#0a0a0a);color:#fff}
+.betting .hd{font-family:Inter,sans-serif;font-weight:800}
+.betting .hd em{font-style:normal;color:#ff7a00}
+.betting .btn,.betting form button{background:#ff7a00;color:#111}

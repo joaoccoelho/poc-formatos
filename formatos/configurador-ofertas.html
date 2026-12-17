@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configurador de ofertas · POC de formatos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Source+Serif+4:wght@400;700&family=Cinzel:wght@700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/poc.css">
+<style>
+.cfg{position:relative;height:max(560px,calc(var(--vh)*.82));overflow:hidden;font-family:Inter,sans-serif;color:#fff;transition:background .5s}
+.cfg::before{content:"";position:absolute;inset:0;background:radial-gradient(45% 60% at 70% 45%,var(--oc),transparent 70%);opacity:.35;transition:background .5s}
+.cfg .hit{z-index:1}
+.cfg .adl{position:absolute;z-index:3;top:8px;right:12px;font-size:13px;opacity:.7}
+.cin{position:relative;z-index:2;height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);grid-template-rows:auto minmax(0,1fr) auto;gap:10px 32px;padding:20px max(24px,5cqi) 64px;pointer-events:none}
+.cin button,.cin a{pointer-events:auto}
+.tabs{grid-column:1/-1;justify-self:center;display:flex;background:#0006;border:1px solid #fff3;border-radius:999px;padding:4px}
+.tabs button{border:0;background:none;color:#fff;font:700 16px Inter,sans-serif;padding:0 22px;min-height:44px;border-radius:999px;cursor:pointer}
+.tabs button[aria-selected=true]{background:#fff;color:#111}
+.txt{align-self:center}
+.txt.in{animation:tin .45s ease}
+@keyframes tin{from{opacity:0;transform:translateY(12px)}}
+.txt .hd{font-size:clamp(30px,4.6cqi,56px);line-height:1.05;margin:14px 0 10px}
+.txt .hd em{font-style:normal;color:var(--oc)}
+.txt p{font-size:18px;margin:0 0 18px;color:#fff}
+.txt .lg{font-size:12px;margin-top:14px;opacity:.75}
+.cfg .btn{background:var(--oc)!important;color:#111!important;box-shadow:none}
+.stg{position:relative;min-height:0}
+.art{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transform:translateX(60px) scale(.96);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.art.on{opacity:1;transform:none}
+.art svg,.art>div{width:100%;height:100%;max-height:100%}
+.sw{grid-column:2;justify-self:center;text-align:center}
+.swl{display:block;font-size:13px;opacity:.8;margin-bottom:6px}
+#sws{display:flex;gap:18px;justify-content:center}
+#sws button{background:none;border:0;color:#fff;cursor:pointer;display:grid;justify-items:center;gap:6px;font:600 13px Inter,sans-serif;min-width:64px;padding:0}
+#sws i{width:40px;height:40px;border-radius:50%;background:var(--sc);border:3px solid #fff4;box-shadow:inset 0 -6px 10px #0004,inset 0 4px 8px #fff6;transition:transform .2s,border-color .2s}
+#sws button[aria-checked=true] i{border-color:#fff;transform:scale(1.15);box-shadow:0 0 0 4px var(--sc),inset 0 -6px 10px #0004,inset 0 4px 8px #fff6}
+#sws button[aria-checked=false] span{opacity:.7}
+.cfg .go{position:absolute;z-index:3;left:50%;bottom:12px;transform:translateX(-50%);background:#fff;color:#111;border:0;border-radius:999px;padding:0 18px;min-height:40px;font-weight:600;cursor:pointer}
+@container (max-width:760px){
+ .cfg{height:max(640px,calc(var(--vh)*.92))}
+ .cin{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;padding:14px 16px 60px;gap:8px;text-align:center}
+ .tabs button{padding:0 14px;font-size:15px}
+ .stg{grid-row:2}
+ .sw{grid-column:1;grid-row:3}
+ .txt{grid-row:4}
+ .txt .blogo{justify-content:center}
+ .txt #logo{display:none}
+ .txt .hd{font-size:26px;margin:4px 0 6px}
+ .txt p{font-size:15px;margin-bottom:10px}
+ .txt .lg{font-size:11px;margin:8px 0 0}
+ .tabs{margin-top:16px}
+ .cfg .btn{padding:11px 18px;font-size:15px}
+ #sws{gap:10px}
+}
+@media(prefers-reduced-motion:reduce){.art,.txt.in{transition:none;animation:none}}
+</style></head>
+<body><script>window.POC_BASE='../';</script><script src="../assets/poc.js"></script><script src="../assets/cfg.js"></script></body></html>
